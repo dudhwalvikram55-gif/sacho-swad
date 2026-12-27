@@ -36,7 +36,7 @@ const PRODUCTS = [
     badgeEn: 'Aromatic',
     badgeClass: 'tangy',
     usePouch: false,
-    image: 'assets/dhaniya-powder.jpg',
+    image: 'assets/sacho-swad-dhaniya.png',
     ingredientsEn: '100% pure whole Ramganj green coriander seeds.',
     usageEn: 'Core spice for rich gravies, dry sabzis, and chutneys.',
     packs: [
@@ -50,7 +50,7 @@ const PRODUCTS = [
     badgeEn: 'Royal',
     badgeClass: 'golden',
     usePouch: false,
-    image: 'assets/garam-masala.jpg',
+    image: 'assets/sacho-swad-garam-masala.png',
     ingredientsEn: 'Green cardamom, black cardamom, cloves, cinnamon, star anise, nutmeg, mace, black pepper, cumin, coriander.',
     usageEn: 'Add 1/2 tsp at the end of cooking and cover for 2 minutes to lock aroma.',
     packs: [
@@ -64,7 +64,7 @@ const PRODUCTS = [
     badgeEn: 'Pure Oil',
     badgeClass: 'golden',
     usePouch: false,
-    image: 'assets/sacho-swad-mustard-oil.jpg',
+    image: 'assets/sacho-swad-mustard-oil.png',
     ingredientsEn: '100% pure yellow & black mustard seeds cold-pressed in a traditional wooden ghani.',
     usageEn: 'Ideal for daily cooking, tadka, pickles, and authentic Indian recipes.',
     packs: [
