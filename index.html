@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sacho Swad — Pure Cold-Pressed Oils &amp; Indian Spices</title>
+  <link rel="icon" type="image/jpeg" href="assets/sacho-swad-logo.jpeg" />
+  <meta name="description" content="Sacho Swad — Farm-fresh cold-pressed mustard oil and hand-stone ground Indian spices. Shop effortlessly on mobile, tablet, and desktop." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 1. Announcement Bar -->
+  <div class="announcement-bar" id="announcementText">
+    FREE Shipping on orders above ₹499 · Farm-fresh cold-pressed oils &amp; pure Indian spices
+  </div>
+
+  <!-- 2. Floating Rounded White Sticky Header -->
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="header-left">
+        <button class="menu-btn" id="menuOpenBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#top" class="brand">
+          <img src="assets/sacho-swad-logo.jpeg" alt="Sacho Swad Logo" class="brand-mark" style="object-fit: cover; padding: 0; background: #fffbf3;" />
+          <div>
+            <span class="brand-name">Sacho स्वाद</span>
+            <span class="brand-tagline">Pure &amp; Natural · Oils &amp; Spices</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="masale.html">Masale</a>
+        <a href="whole-spices.html">Whole Spices</a>
+        <a href="oils.html">Oils</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="cartOpenBtn" aria-label="Shopping cart">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-dropdown" id="searchDropdown">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--forest)" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="searchInput" placeholder="Search turmeric, chilli, garam masala, oil..." aria-label="Search products" />
+      <button class="icon-close" id="searchCloseBtn" aria-label="Close search">&times;</button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <aside class="mobile-nav" id="mobileNav" aria-label="Mobile menu">
+    <div class="mobile-nav-header">
+      <div class="mobile-nav-brand">
+        <img src="assets/sacho-swad-logo.jpeg" alt="Sacho Swad Logo" class="mobile-nav-logo" />
+        <div>
+          <span class="brand-name" style="font-size:1.3rem;">Sacho स्वाद</span>
+          <span class="mobile-nav-sub">Pure &amp; Natural · Oils &amp; Spices</span>
+        </div>
+      </div>
+      <button class="icon-close" id="menuCloseBtn" aria-label="Close menu">&times;</button>
+    </div>
+
+    <div class="mobile-nav-section-label">Shop Categories</div>
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link active">
+        <img src="assets/sidebar-icons/home.png" alt="" class="nav-icon" />
+        <span>Home</span>
+      </a>
+      <a href="masale.html" class="mobile-nav-link">
+        <img src="assets/sidebar-icons/masala.png" alt="" class="nav-icon" />
+        <span>Masale</span>
+      </a>
+      <a href="whole-spices.html" class="mobile-nav-link">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.5 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg>
+        <span>Whole Spices</span>
+      </a>
+      <a href="oils.html" class="mobile-nav-link">
+        <img src="assets/sidebar-icons/oil.png" alt="" class="nav-icon" />
+        <span>Oils</span>
+      </a>
+      <a href="#contact" class="mobile-nav-link">
+        <img src="assets/sidebar-icons/contact.png" alt="" class="nav-icon" />
+        <span>Contact</span>
+      </a>
+    </nav>
+
+    <div class="mobile-nav-contact">
+      <h4>Need help ordering?</h4>
+      <p><strong>+91 98765 43210</strong><br>Mon–Sat · 9:00 AM – 7:00 PM</p>
+      <a href="https://wa.me/919876543210" target="_blank" rel="noopener" class="mobile-wa-btn">
+        Order on WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- 3. Hero Banner -->
+    <section class="hero">
+      <img class="hero-bg" src="assets/hero-spices.jpg" alt="Handcrafted bowls filled with pure Indian spices" />
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-pill">Farm-Direct · Hand-Stone Ground · 100% Pure</span>
+          <h1 class="hero-title">Authentic Desi Taste in Every Tadka</h1>
+          <p class="hero-subtitle">
+            Cold-pressed mustard oil and slow-roasted pure Indian spices with zero fillers, zero artificial color, and rich natural aroma—packed fresh for your kitchen.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#top-picks" class="btn btn-lime">Shop All Products</a>
+            <a href="#categories" class="btn btn-outline-white">Explore Categories</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Top Picks For You (Category Tabs + Product Grid) -->
+    <section class="section" id="top-picks">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Top Picks For You</h2>
+          <p class="section-sub">Choose your category and preferred pack size</p>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs">
+          <button class="cat-tab active" data-category="all">All</button>
+          <button class="cat-tab" data-category="masale">Masale</button>
+          <button class="cat-tab" data-category="whole-spices">Whole Spices</button>
+          <button class="cat-tab" data-category="oils">Oils</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="view-all-wrap">
+          <a href="#top-picks" class="view-all-link" id="resetFilterLink">View All</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Product Categories (Golden Mustard Bars) -->
+    <section class="section cat-section" id="categories">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Product Categories</h2>
+        </div>
+        <div class="cat-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 960px; margin: 0 auto;">
+          <a href="masale.html" class="cat-card">
+            <img src="assets/haldi-powder.jpg" alt="Masale" />
+            <div class="cat-card-bar"><span>Masale</span><span>→</span></div>
+          </a>
+          <a href="whole-spices.html" class="cat-card">
+            <img src="assets/garam-masala.jpg" alt="Whole Spices" />
+            <div class="cat-card-bar"><span>Whole Spices</span><span>→</span></div>
+          </a>
+          <a href="oils.html" class="cat-card">
+            <img src="assets/sacho-swad-mustard-oil.jpg" alt="Oils" />
+            <div class="cat-card-bar"><span>Oils</span><span>→</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Impact Banner -->
+    <section class="impact-section" id="impact">
+      <div class="container">
+        <h2 class="section-title forest">The Impact We’re Making</h2>
+        <ul class="impact-list">
+          <li><span class="impact-check">✓</span> Changing how India eats with pure ingredients</li>
+          <li><span class="impact-check">✓</span> Uplifting small farmers with direct sourcing</li>
+          <li><span class="impact-check">✓</span> Preserving traditional slow-grinding methods</li>
+          <li><span class="impact-check">✓</span> Building a transparent kitchen ecosystem</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. Why Choose Us (Mint Semicircle Arches) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Why Choose Sacho Swad?</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="mint-arch">🌾</div>
+            <h3>Direct From Farms</h3>
+            <p>Single-origin spices sourced from Kerala, Unjha, and Meghalaya.</p>
+          </div>
+          <div class="why-card">
+            <div class="mint-arch">🫚</div>
+            <h3>Traditional Method</h3>
+            <p>Low-temperature stone grinding to retain essential oils.</p>
+          </div>
+          <div class="why-card">
+            <div class="mint-arch">🌿</div>
+            <h3>Freshly Packed</h3>
+            <p>Small-batch packing locks natural aroma and vibrant color.</p>
+          </div>
+          <div class="why-card">
+            <div class="mint-arch">✓</div>
+            <h3>Lab-Tested Purity</h3>
+            <p>Zero artificial colors, zero fillers, and FSSAI certified.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Customer Reviews (Butter Cream Cards) -->
+    <section class="section" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Customer Reviews</h2>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-quote">"The moment I opened the Garam Masala pack, my whole kitchen smelled like homemade spices!"</p>
+            <div class="review-author">Priya Sharma, Jaipur</div>
+          </article>
+          <article class="review-card">
+            <p class="review-quote">"Kashmiri Red Chilli gives a gorgeous natural red color with perfectly balanced warmth."</p>
+            <div class="review-author">Rohit Kulkarni, Pune</div>
+          </article>
+          <article class="review-card">
+            <p class="review-quote">"The 6-pack whole spice combo box makes an awesome gift and everything arrived super fresh."</p>
+            <div class="review-author">Ananya Verma, Bengaluru</div>
+          </article>
+          <article class="review-card">
+            <p class="review-quote">"Ordering on my phone was effortless and the cold-pressed mustard oil tastes genuinely pure."</p>
+            <div class="review-author">Vikas Jain, Indore</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Golden Mustard Band -->
+    <section class="mustard-band">
+      <div class="container">
+        <h3>Quality Promises &amp; Availability</h3>
+        <div class="badge-marquee">
+          <span class="brand-chip">100% Pure &amp; Natural</span>
+          <span class="brand-chip">FSSAI Certified</span>
+          <span class="brand-chip">Cash on Delivery</span>
+          <span class="brand-chip">Pan-India Shipping</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Deep Forest Green Newsletter Band -->
+    <section class="newsletter-band">
+      <div class="container newsletter-inner">
+        <h3>Signup for our newsletter</h3>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter Email Address" required />
+          <button type="submit" aria-label="Subscribe">→</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. Cream Footer with Forest Vertical Dividers -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Get in Touch</h4>
+          <ul>
+            <li>Phone / WhatsApp: +91 98765 43210</li>
+            <li>Hours: Mon–Sat (9:00 AM – 7:00 PM)</li>
+            <li>Email: namaste@sachoswad.in</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#top-picks">All Products</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#impact">Our Impact</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Address</h4>
+          <ul>
+            <li>Sacho Swad Spices &amp; Oils</li>
+            <li>42 Spice Market Road, Jaipur, Rajasthan</li>
+            <li>FSSAI Lic. No. 12224001000482</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Sacho Swad. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 14. Floating WhatsApp FAB -->
+  <a href="#contact" class="whatsapp-fab" aria-label="Order on WhatsApp" id="whatsappFab">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.15 1.59 5.96L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41zM12.07 21.82h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2>Your Spice Bag</h2>
+      <button class="icon-close" id="cartCloseBtn">&times;</button>
+    </div>
+    <div class="shipping-bar">
+      <div id="shippingBarText">Add ₹499 more for <strong>FREE Shipping</strong></div>
+      <div class="shipping-track"><div class="shipping-fill" id="shippingBarFill" style="width:0%"></div></div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="summary-row"><span>Subtotal</span><span id="subtotalVal">₹0</span></div>
+      <div class="summary-row"><span>Shipping</span><span id="shippingVal">₹49</span></div>
+      <div class="summary-row total"><span>Total</span><span id="totalVal">₹0</span></div>
+      <button class="btn btn-forest w-full" id="checkoutOpenBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickViewBackdrop">
+    <div class="modal-card" id="quickViewContent"></div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutBackdrop">
+    <div class="modal-card checkout-card">
+      <button class="icon-close modal-close-abs" id="checkoutCloseBtn">&times;</button>
+      <div id="checkoutFormView">
+        <h2 style="color:var(--forest);">Complete Your Order</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted);">Total payable: <strong id="checkoutPayable">₹0</strong></p>
+        <form class="form-grid" id="checkoutForm">
+          <div class="form-field"><label>Full Name *</label><input type="text" id="custName" required placeholder="Amit Patel" /></div>
+          <div class="form-field"><label>Phone Number *</label><input type="tel" id="custPhone" required placeholder="10-digit WhatsApp number" /></div>
+          <div class="form-field full"><label>Delivery Address *</label><textarea id="custAddress" rows="2" required placeholder="House No., Street, Landmark"></textarea></div>
+          <div class="form-field"><label>City *</label><input type="text" id="custCity" required placeholder="Jaipur" /></div>
+          <div class="form-field"><label>PIN Code *</label><input type="text" id="custPin" required pattern="[0-9]{6}" placeholder="302001" /></div>
+          <div class="form-field full">
+            <label>Payment Method</label>
+            <div class="pay-options">
+              <button type="button" class="pay-opt active" data-pay="Cash on Delivery">COD</button>
+              <button type="button" class="pay-opt" data-pay="UPI">UPI</button>
+              <button type="button" class="pay-opt" data-pay="Card">Card</button>
+            </div>
+          </div>
+          <div class="form-field full"><button type="submit" class="btn btn-forest w-full">Place Order</button></div>
+        </form>
+      </div>
+      <div id="checkoutSuccessView" style="display:none; text-align:center; padding:18px 8px;">
+        <div style="font-size:2.5rem; color:var(--forest);">✓</div>
+        <h2 style="color:var(--forest); margin:8px 0;">Thank You! Order Confirmed</h2>
+        <p>Order ID: <strong id="orderIdText">#SR-0000</strong></p>
+        <div class="qv-box" id="orderSummaryBox" style="text-align:left; margin:14px 0;"></div>
+        <button class="btn btn-forest w-full" id="doneOrderBtn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
