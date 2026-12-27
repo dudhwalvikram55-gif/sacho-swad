@@ -438,17 +438,18 @@ a {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #25d366;
+  background: var(--forest);
   color: #fff;
   font-weight: 800;
   font-size: 0.85rem;
   padding: 10px 14px;
   border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
-  transition: transform var(--tr);
+  box-shadow: 0 4px 12px rgba(27, 94, 32, 0.28);
+  transition: transform var(--tr), background var(--tr);
 }
 
 .mobile-wa-btn:hover {
+  background: var(--forest-hover);
   transform: translateY(-1px);
 }
 
@@ -1599,17 +1600,18 @@ a {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: #25d366;
+  background: var(--forest);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+  box-shadow: 0 8px 22px rgba(27, 94, 32, 0.35);
   z-index: 80;
-  transition: transform var(--tr);
+  transition: transform var(--tr), background var(--tr);
 }
 
 .whatsapp-fab:hover {
+  background: var(--forest-hover);
   transform: scale(1.07);
 }
 
