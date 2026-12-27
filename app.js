@@ -146,7 +146,6 @@ function buildProductCard(p) {
       <div class="product-media" data-qv="${p.id}">
         ${renderMedia(p, p.nameEn, pack)}
         <span class="attr-badge ${p.badgeClass}">${p.badgeEn}</span>
-        ${p.id !== 'kashmiri-chilli' && p.id !== 'mustard-oil' ? `<span class="net-wt-badge">NET WT: ${getShortWeight(pack.label)}</span>` : ''}
       </div>
       <h3 class="product-title" data-qv="${p.id}">${p.nameEn}</h3>
       <div class="price-row">
