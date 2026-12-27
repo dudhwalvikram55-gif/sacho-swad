@@ -713,15 +713,24 @@ a {
   cursor: pointer;
 }
 
-.product-media img {
+.product-media > img,
+.real-pouch-stage > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  transform: scale(1) translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.product-card:hover .product-media img {
-  transform: scale(1.05);
+.real-pouch-stage > img {
+  object-fit: contain;
+}
+
+.product-card:hover .product-media > img,
+.product-card:hover .real-pouch-stage > img {
+  transform: scale(1.045) translateZ(0);
 }
 
 /* Screenshot-2 Style Stand-Up Spice Pouch / Box Mockup */
@@ -929,11 +938,14 @@ a {
   align-items: center;
   justify-content: center;
   filter: drop-shadow(0 10px 16px rgba(28, 22, 16, 0.18));
-  transition: transform 0.35s ease;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .product-card:hover .real-pouch-wrap {
-  transform: translateY(-4px) scale(1.03);
+  transform: translate3d(0, -4px, 0) scale(1.04);
 }
 
 .real-pouch-img {
