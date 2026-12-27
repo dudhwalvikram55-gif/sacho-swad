@@ -1,5 +1,20 @@
 const PRODUCTS = [
   {
+    id: 'kashmiri-chilli',
+    nameEn: 'Red Chilli Powder',
+    category: 'masale',
+    badgeEn: 'Spicy',
+    badgeClass: 'tangy',
+    usePouch: false,
+    image: 'assets/spice-box-red-chilli.png',
+    ingredientsEn: '100% stemless whole Kashmiri red chillies, slow cold-ground.',
+    usageEn: 'Essential for paneer tikka, chole, curries, and tandoori marinades.',
+    packs: [
+      { label: '200g Pack', price: 245, mrp: 299 },
+      { label: '500g Pack', price: 569, mrp: 699 }
+    ]
+  },
+  {
     id: 'haldi-powder',
     nameEn: 'Turmeric Powder',
     category: 'masale',
@@ -13,21 +28,6 @@ const PRODUCTS = [
     packs: [
       { label: '200g Pack', price: 199, mrp: 245 },
       { label: '500g Pack', price: 465, mrp: 560 }
-    ]
-  },
-  {
-    id: 'kashmiri-chilli',
-    nameEn: 'Red Chilli Powder',
-    category: 'masale',
-    badgeEn: 'Spicy',
-    badgeClass: 'tangy',
-    usePouch: false,
-    image: 'assets/spice-box-red-chilli.png',
-    ingredientsEn: '100% stemless whole Kashmiri red chillies, slow cold-ground.',
-    usageEn: 'Essential for paneer tikka, chole, curries, and tandoori marinades.',
-    packs: [
-      { label: '200g Pack', price: 245, mrp: 299 },
-      { label: '500g Pack', price: 569, mrp: 699 }
     ]
   },
   {
