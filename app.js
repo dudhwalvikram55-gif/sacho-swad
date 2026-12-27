@@ -20,9 +20,8 @@ const PRODUCTS = [
     category: 'masale',
     badgeEn: 'Pure',
     badgeClass: 'golden',
-    usePouch: true,
-    pouchColor: '#c87421',
-    image: 'assets/haldi-powder.jpg',
+    usePouch: false,
+    image: 'assets/spice-pouch-transparent.png',
     ingredientsEn: '100% pure sun-dried Lakadong turmeric roots (no added color or starch).',
     usageEn: 'Perfect for daily dal, sabzi, khichdi, and warm turmeric milk.',
     packs: [
@@ -36,8 +35,7 @@ const PRODUCTS = [
     category: 'masale',
     badgeEn: 'Aromatic',
     badgeClass: 'tangy',
-    usePouch: true,
-    pouchColor: '#38482b',
+    usePouch: false,
     image: 'assets/dhaniya-powder.jpg',
     ingredientsEn: '100% pure whole Ramganj green coriander seeds.',
     usageEn: 'Core spice for rich gravies, dry sabzis, and chutneys.',
@@ -51,8 +49,7 @@ const PRODUCTS = [
     category: 'whole-spices',
     badgeEn: 'Royal',
     badgeClass: 'golden',
-    usePouch: true,
-    pouchColor: '#741e30',
+    usePouch: false,
     image: 'assets/garam-masala.jpg',
     ingredientsEn: 'Green cardamom, black cardamom, cloves, cinnamon, star anise, nutmeg, mace, black pepper, cumin, coriander.',
     usageEn: 'Add 1/2 tsp at the end of cooking and cover for 2 minutes to lock aroma.',
@@ -119,33 +116,11 @@ function getShortWeight(label) {
   return m ? m[1].toUpperCase() : label;
 }
 
-function renderMedia(p, name, pack) {
-  if (!p.usePouch) {
-    if (p.image.endsWith('.png')) {
-      return `<div class="real-pouch-stage"><img src="${p.image}" alt="${name}" loading="lazy" style="max-height:92%; max-width:92%; object-fit:contain; filter:drop-shadow(0 10px 16px rgba(28,22,16,0.2));" /></div>`;
-    }
-    return `<img src="${p.image}" alt="${name}" loading="lazy" />`;
+function renderMedia(p, name) {
+  if (p.image.endsWith('.png')) {
+    return `<div class="real-pouch-stage"><img src="${p.image}" alt="${name}" loading="lazy" style="max-height:92%; max-width:92%; object-fit:contain; filter:drop-shadow(0 10px 16px rgba(28,22,16,0.2));" /></div>`;
   }
-  const weight = getShortWeight(pack.label);
-  return `
-    <div class="real-pouch-stage" style="--pouch-color: ${p.pouchColor};">
-      <div class="real-pouch-wrap">
-        <img class="real-pouch-img" src="assets/spice-pouch-transparent.png" alt="${name} Stand-Up Pouch" loading="lazy" />
-        <div class="real-pouch-label">
-          <div class="rpl-top">
-            <img src="assets/sacho-swad-logo.jpeg" alt="Sacho Swad" />
-            <span>Sacho स्वाद</span>
-          </div>
-          <div class="rpl-body">
-            <div class="rpl-title">${name}</div>
-            <div class="rpl-thumb"><img src="${p.image}" alt="${name}" loading="lazy" /></div>
-            <span class="rpl-lab">✓ LAB TESTED</span>
-          </div>
-          <div class="rpl-bottom">NET WT: ${weight}</div>
-        </div>
-      </div>
-    </div>
-  `;
+  return `<img src="${p.image}" alt="${name}" loading="lazy" />`;
 }
 
 function buildProductCard(p) {
@@ -171,6 +146,7 @@ function buildProductCard(p) {
       <div class="product-media" data-qv="${p.id}">
         ${renderMedia(p, p.nameEn, pack)}
         <span class="attr-badge ${p.badgeClass}">${p.badgeEn}</span>
+        ${p.id !== 'kashmiri-chilli' && p.id !== 'mustard-oil' ? `<span class="net-wt-badge">NET WT: ${getShortWeight(pack.label)}</span>` : ''}
       </div>
       <h3 class="product-title" data-qv="${p.id}">${p.nameEn}</h3>
       <div class="price-row">
