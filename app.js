@@ -78,6 +78,53 @@ const PRODUCTS = [
 
 const FREE_SHIP = 499;
 const SHIP_FEE = 49;
+const WHATSAPP_NUMBER = '919799122334';
+
+// Override anytime via: localStorage.setItem('sacho_n8n_url', 'https://your-n8n.example.com')
+const N8N_CONFIG = {
+  baseUrl: (typeof window !== 'undefined' && (window.SACHO_N8N_URL || localStorage.getItem('sacho_n8n_url'))) || 'http://127.0.0.1:5678',
+  orderPath: '/webhook/sacho-order',
+  newsletterPath: '/webhook/sacho-newsletter',
+  timeoutMs: 3500
+};
+
+async function postToN8n(path, payload) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), N8N_CONFIG.timeoutMs);
+  try {
+    const res = await fetch(`${N8N_CONFIG.baseUrl}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    clearTimeout(timer);
+    return null;
+  }
+}
+
+function buildWhatsAppOrderUrl(orderId, customer, items, sub, ship, total, paymentMethod) {
+  const lines = [
+    `Hello Sacho Swad! I placed an order.`,
+    `Order ID: ${orderId}`,
+    `Name: ${customer.name}`,
+    `Phone: ${customer.phone}`,
+    `Address: ${customer.address}, ${customer.city} - ${customer.pin}`,
+    `Payment: ${paymentMethod}`,
+    ``,
+    `Items:`,
+    ...items.map((item, idx) => `${idx + 1}. ${item.name} (${item.label}) x ${item.qty} = Rs.${item.price * item.qty}`),
+    ``,
+    `Subtotal: Rs.${sub}`,
+    `Shipping: ${ship === 0 ? 'FREE' : 'Rs.' + ship}`,
+    `Total: Rs.${total}`
+  ];
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
 
 let state = {
   category: (typeof document !== 'undefined' && document.body && document.body.dataset.pageCategory) || 'all',
@@ -270,7 +317,7 @@ function openQuickView(pid) {
       <div style="min-height:280px;">${renderMedia(p, p.nameEn, pack)}</div>
       <div class="qv-body">
         <span class="attr-badge ${p.badgeClass}" style="position:static; width:fit-content;">${p.badgeEn}</span>
-        <h2 style="color:var(--forest); font-size:1.35rem; font-family:'Rozha One','Noto Sans Devanagari',serif; font-weight:400;">${p.nameEn}</h2>
+        <h2 style="color:var(--forest); font-size:1.35rem; font-family:var(--font-display); font-weight:400;">${p.nameEn}</h2>
         <div class="price-row"><span class="price-std" style="font-size:1.25rem;">${fmt(pack.price)}</span><span class="price-mrp">${fmt(pack.mrp)}</span></div>
         <div class="qv-box"><strong>Ingredients:</strong> ${p.ingredientsEn}</div>
         <div class="qv-box"><strong>How to Use:</strong> ${p.usageEn}</div>
@@ -398,15 +445,98 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   });
 
-  document.getElementById('checkoutForm').onsubmit = (e) => {
+  document.getElementById('checkoutForm').onsubmit = async (e) => {
     e.preventDefault();
-    const name = document.getElementById('custName').value.trim();
-    const city = document.getElementById('custCity').value.trim();
-    const { total, count } = getTotals();
-    document.getElementById('orderIdText').textContent = '#SR-' + Math.floor(1000 + Math.random() * 9000);
-    document.getElementById('orderSummaryBox').innerHTML = `Customer: <strong>${name}</strong><br>City: ${city}<br>Items: ${count} · Total: <strong>${fmt(total)}</strong> (${state.pay})`;
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.textContent : 'Place Order';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing Order...';
+    }
+
+    const customer = {
+      name: document.getElementById('custName').value.trim(),
+      phone: document.getElementById('custPhone').value.trim(),
+      address: document.getElementById('custAddress').value.trim(),
+      city: document.getElementById('custCity').value.trim(),
+      pin: document.getElementById('custPin').value.trim()
+    };
+
+    const items = state.cart.map((c) => {
+      const prod = PRODUCTS.find((p) => p.id === c.pid);
+      return {
+        id: c.pid,
+        name: prod ? prod.nameEn : c.pid,
+        label: c.label,
+        price: c.price,
+        qty: c.qty
+      };
+    });
+
+    const { sub, ship, total, count } = getTotals();
+    const payload = {
+      source: 'sacho-swad-web',
+      timestamp: new Date().toISOString(),
+      customer,
+      items,
+      subtotal: sub,
+      shipping: ship,
+      total,
+      paymentMethod: state.pay
+    };
+
+    const n8nRes = await postToN8n(N8N_CONFIG.orderPath, payload);
+    const orderId = (n8nRes && n8nRes.ok && n8nRes.orderId)
+      ? n8nRes.orderId
+      : '#SR-' + Math.floor(1000 + Math.random() * 9000);
+    const waUrl = (n8nRes && n8nRes.whatsappUrl)
+      ? n8nRes.whatsappUrl
+      : buildWhatsAppOrderUrl(orderId, customer, items, sub, ship, total, state.pay);
+
+    document.getElementById('orderIdText').textContent = orderId;
+    const badge = document.getElementById('orderSyncBadge');
+    if (badge) {
+      badge.style.display = 'inline-block';
+      if (n8nRes && n8nRes.ok) {
+        badge.textContent = 'Synced via n8n Automation';
+        badge.style.background = '#e8f5e9';
+        badge.style.color = '#1b5e20';
+      } else {
+        badge.textContent = 'Saved Locally · Tap below to send on WhatsApp';
+        badge.style.background = '#fff8e1';
+        badge.style.color = '#7c5300';
+      }
+    }
+
+    const waBtn = document.getElementById('whatsappOrderBtn');
+    if (waBtn) waBtn.href = waUrl;
+
+    const summaryBox = document.getElementById('orderSummaryBox');
+    summaryBox.textContent = '';
+    const appendLine = (label, value, suffix = '') => {
+      const line = document.createElement('div');
+      line.append(label);
+      const strong = document.createElement('strong');
+      strong.textContent = value;
+      line.append(strong);
+      if (suffix) line.append(suffix);
+      summaryBox.append(line);
+    };
+    appendLine('Customer: ', customer.name);
+    const cityLine = document.createElement('div');
+    cityLine.textContent = `City: ${customer.city} (${customer.pin})`;
+    summaryBox.append(cityLine);
+    appendLine(`Items: ${count} · Total: `, fmt(total), ` (${state.pay})`);
+
     document.getElementById('checkoutFormView').style.display = 'none';
     document.getElementById('checkoutSuccessView').style.display = 'block';
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    }
+
     state.cart = [];
     saveCart();
     renderCatalog();
@@ -420,10 +550,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const newsletterForm = document.getElementById('newsletterForm');
   if (newsletterForm) {
-    newsletterForm.onsubmit = (e) => {
+    newsletterForm.onsubmit = async (e) => {
       e.preventDefault();
-      document.getElementById('newsletterEmail').value = '';
-      toast('Thank you for subscribing to Sacho Swad!');
+      const input = document.getElementById('newsletterEmail');
+      const email = input.value.trim();
+      const btn = newsletterForm.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+
+      const n8nRes = await postToN8n(N8N_CONFIG.newsletterPath, {
+        email,
+        source: 'sacho-swad-web',
+        timestamp: new Date().toISOString()
+      });
+
+      if (btn) btn.disabled = false;
+      if (n8nRes && n8nRes.ok) {
+        input.value = '';
+        toast('Subscribed via n8n! Thank you.');
+      } else if (n8nRes && n8nRes.status === 'invalid_email') {
+        toast('Please enter a valid email address.');
+      } else {
+        input.value = '';
+        toast('Thank you for subscribing to Sacho Swad!');
+      }
     };
   }
 });

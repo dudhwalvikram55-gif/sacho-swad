@@ -1,0 +1,74 @@
+{
+  "id": "sachoOrderFlow01",
+  "name": "Sacho Swad - Order Webhook",
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sacho-order",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "node-webhook-order",
+      "name": "Order Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "sacho-order-webhook-id"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst body = raw.body || raw;\n\nconst customer = body.customer || {};\nconst items = Array.isArray(body.items) ? body.items : [];\nconst paymentMethod = body.paymentMethod || 'Cash on Delivery';\n\nconst subtotal = items.reduce((sum, item) => sum + (Number(item.price || 0) * Number(item.qty || 1)), 0);\nconst shipping = subtotal === 0 || subtotal >= 499 ? 0 : 49;\nconst total = subtotal + shipping;\n\nconst now = new Date();\nconst datePart = now.toISOString().slice(0, 10).replace(/-/g, '');\nconst randPart = String(Math.floor(1000 + Math.random() * 9000));\nconst orderId = `SS-${datePart}-${randPart}`;\n\nconst itemLines = items.map((item, idx) => {\n  const lineTotal = Number(item.price || 0) * Number(item.qty || 1);\n  return `${idx + 1}. ${item.name} (${item.label}) x ${item.qty} = Rs.${lineTotal}`;\n});\n\nconst waLines = [\n  `Hello Sacho Swad! I placed an order.`,\n  `Order ID: ${orderId}`,\n  `Name: ${customer.name || 'N/A'}`,\n  `Phone: ${customer.phone || 'N/A'}`,\n  `Address: ${customer.address || ''}, ${customer.city || ''} - ${customer.pin || ''}`,\n  `Payment: ${paymentMethod}`,\n  ``,\n  `Items:`,\n  ...itemLines,\n  ``,\n  `Subtotal: Rs.${subtotal}`,\n  `Shipping: ${shipping === 0 ? 'FREE' : 'Rs.' + shipping}`,\n  `Total: Rs.${total}`\n];\n\nconst whatsappText = waLines.join('\\n');\nconst whatsappUrl = `https://wa.me/919799122334?text=${encodeURIComponent(whatsappText)}`;\n\nreturn [{\n  json: {\n    ok: true,\n    orderId,\n    status: 'confirmed',\n    source: 'n8n-webhook',\n    receivedAt: now.toISOString(),\n    customer,\n    items,\n    subtotal,\n    shipping,\n    total,\n    paymentMethod,\n    whatsappUrl,\n    message: `Order ${orderId} received and processed via n8n.`\n  }\n}];"
+      },
+      "id": "node-code-order",
+      "name": "Validate & Format Order",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "node-respond-order",
+      "name": "Respond to Storefront",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Order Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate & Format Order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Format Order": {
+      "main": [
+        [
+          {
+            "node": "Respond to Storefront",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

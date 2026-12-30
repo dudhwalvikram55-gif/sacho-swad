@@ -1,0 +1,74 @@
+{
+  "id": "sachoNewsFlow01",
+  "name": "Sacho Swad - Newsletter Webhook",
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "sacho-newsletter",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "node-webhook-news",
+      "name": "Newsletter Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "sacho-newsletter-webhook-id"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst body = raw.body || raw;\nconst email = String(body.email || '').trim().toLowerCase();\nconst valid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\n\nif (!valid) {\n  return [{\n    json: {\n      ok: false,\n      status: 'invalid_email',\n      message: 'Please provide a valid email address.'\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ok: true,\n    status: 'subscribed',\n    email,\n    source: body.source || 'sacho-swad-web',\n    subscribedAt: new Date().toISOString(),\n    message: 'Subscribed to Sacho Swad updates via n8n!'\n  }\n}];"
+      },
+      "id": "node-code-news",
+      "name": "Validate Email Signup",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "node-respond-news",
+      "name": "Respond to Storefront",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Newsletter Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Email Signup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Email Signup": {
+      "main": [
+        [
+          {
+            "node": "Respond to Storefront",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -8,7 +8,7 @@
   <meta name="description" content="Shop Sacho Swad pure Turmeric Powder, Red Chilli Powder, and Dhaniya Powder." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page-category="masale">
@@ -118,10 +118,10 @@
   </aside>
 
   <main>
-    <section class="section" style="padding-top: 44px;">
+    <section class="section category-page-section">
       <div class="container">
-        <p style="text-align: center; font-size: 0.85rem; color: var(--forest); font-weight: 600; margin-bottom: 10px;">
-          <a href="index.html" style="text-decoration: underline;">Home</a> / Masale
+        <p class="breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Masale</span>
         </p>
         <div class="section-heading">
           <h1 class="section-title">Masale</h1>
@@ -208,8 +208,10 @@
         <div style="font-size:2.5rem; color:var(--forest);">✓</div>
         <h2 style="color:var(--forest); margin:8px 0;">Thank You! Order Confirmed</h2>
         <p>Order ID: <strong id="orderIdText">#SR-0000</strong></p>
+        <div id="orderSyncBadge" style="display:none; margin:8px auto 0; padding:4px 12px; border-radius:999px; font-size:0.78rem; font-weight:600; width:fit-content; background:#e8f5e9; color:#1b5e20;"></div>
         <div class="qv-box" id="orderSummaryBox" style="text-align:left; margin:14px 0;"></div>
-        <button class="btn btn-forest w-full" id="doneOrderBtn">Continue Shopping</button>
+        <a id="whatsappOrderBtn" href="https://wa.me/919799122334" target="_blank" rel="noopener" class="btn btn-forest w-full" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; margin-bottom:10px; text-decoration:none;">Send Order on WhatsApp</a>
+        <button class="btn w-full" id="doneOrderBtn" style="background:transparent; border:1.5px solid var(--forest); color:var(--forest);">Continue Shopping</button>
       </div>
     </div>
   </div>
